@@ -202,6 +202,41 @@ h2.split{display:block}
 .velo .row+.row{margin-top:6px}.velo .row+.row span{color:transparent;-webkit-text-stroke:1.2px #C9A13B}
 @media (prefers-reduced-motion:reduce){.velo .row{transform:none!important}}
 /* end motion */
+/* room explorer */
+.rx{display:grid;grid-template-columns:minmax(0,1fr) 380px;background:var(--bg);border:1px solid var(--line);margin-bottom:56px}
+.rx-stage{position:relative;height:min(80vh,740px);background:#F1ECE1;overflow:hidden}
+.rx-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}
+.rx-stage svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.rx-stage svg polygon{pointer-events:auto;fill:rgba(201,161,59,0);stroke:rgba(47,56,36,.45);stroke-width:1.2;cursor:pointer;transition:fill .2s}
+.rx-stage svg polygon:hover,.rx-stage svg polygon.hov{fill:rgba(201,161,59,.5);stroke:#8E3B2E;stroke-width:2}
+.rx-tabs{position:absolute;left:14px;top:14px;display:flex;gap:6px;z-index:2}
+.rx-tabs button{font:600 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;padding:9px 11px;border:0;border-radius:2px;background:rgba(250,247,240,.92);color:#2B2B26;cursor:pointer}
+.rx-tabs button[aria-pressed="true"]{background:#2F3824;color:#EFE8D8}
+.rx-back{position:absolute;left:14px;top:14px;z-index:3}
+.rx-tip{position:absolute;pointer-events:none;transform:translate(-50%,-130%);font:600 11px/1.25 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;background:#2F3824;color:#EFE8D8;padding:6px 8px;border-radius:2px;white-space:nowrap;opacity:0;transition:opacity .15s;z-index:2}
+.rx-tip small{display:block;color:#C9A13B;font-weight:500}
+.rx-hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);font:500 11px/1 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:#2B2B26;background:rgba(250,247,240,.9);padding:7px 10px;border-radius:2px;white-space:nowrap}
+.rx-load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:500 14px var(--f-mono);color:#2B2B26}
+.rx-card{padding:24px 22px;display:flex;flex-direction:column;gap:12px;max-height:min(80vh,740px);overflow:auto;border-left:1px solid var(--line)}
+.rx-card.in>*{animation:rxin .5s cubic-bezier(.2,.7,.2,1) both}.rx-card.in>*:nth-child(2){animation-delay:.05s}.rx-card.in>*:nth-child(3){animation-delay:.1s}.rx-card.in>*:nth-child(4){animation-delay:.15s}.rx-card.in>*:nth-child(5){animation-delay:.2s}.rx-card.in>*:nth-child(6){animation-delay:.25s}
+@keyframes rxin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.rx-card h3{font-size:30px;font-variation-settings:"wdth" 72;font-weight:800;text-transform:uppercase;line-height:1}
+.rx-card p{font-size:15px;color:var(--muted)}
+.rx-facts{display:flex;flex-wrap:wrap;gap:6px}
+.rx-facts span{font:500 11px/1 var(--f-mono);letter-spacing:.05em;text-transform:uppercase;padding:6px 8px;border:1px solid var(--line);border-radius:2px}
+.rx-plan{background:#FAF7F0;border:1px solid var(--line);padding:6px}
+.rx-plan svg{display:block;width:100%;height:auto}
+.rx-plan polygon{fill:rgba(142,59,46,0);stroke:none;cursor:pointer}
+.rx-plan polygon:hover{fill:rgba(201,161,59,.35)}
+.rx-plan polygon.sel{fill:rgba(142,59,46,.55);stroke:#8E3B2E;stroke-width:.8}
+.rx-plan .cap{font:500 10px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:#6B6A5C;margin:6px 2px 0}
+.rx-nav{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.rx-nav .btn{padding:9px 12px}
+.rx-list{list-style:none;margin:0;padding:0;columns:2;column-gap:14px}
+.rx-list button{all:unset;cursor:pointer;display:block;font-size:13px;padding:3px 0;color:var(--fg)}
+.rx-list button:hover{color:var(--accent)}
+@media (max-width:900px){.rx{grid-template-columns:minmax(0,1fr)}.rx-stage{height:64vh;height:64svh}.rx-card{max-height:none;border-left:0;border-top:1px solid var(--line)}.rx-hint{display:none}}
+/* end room explorer */
 /* scroll story */
 .story{position:relative;height:760vh;margin-top:48px}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#F1ECE1}
@@ -250,18 +285,18 @@ h2.split{display:block}
     <nav aria-label="Main">
       <a href="#market">Market + events</a><a href="#spaces">Spaces</a><a href="#building">The building</a><a href="#team">Join our team</a>
     </nav>
-    <a class="btn" href="#book">Book a room</a>
+    <a class="btn" href="#book">Book a space</a>
   </div>
 </header>
 
 <div class="hero" id="top">
-  <img src="img/hero.jpg" alt="The Hex at dusk from Detroit Street: the market canopy, stalls and the glowing hexagonal facade">
+  <img src="hero.jpg" alt="The Hex at dusk from Detroit Street: the market canopy, stalls and the glowing hexagonal facade">
   <div class="wrap">
     <div class="eyebrow" style="color:#E8C877;margin-bottom:14px">Detroit Street · Kerrytown · Ann Arbor</div>
     <h1>The Hex</h1>
     <div class="sub">
       <p>A covered market, two event halls and a learning floor under one precast roof. Open to everyone, every day of the week.</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#book">Book a room</a><a class="btn ghost" href="#building">Explore the building</a></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#book">Book a space</a><a class="btn ghost" href="#building">Explore the building</a></div>
     </div>
   </div>
 </div>
@@ -295,7 +330,7 @@ h2.split{display:block}
       <article class="ev"><div class="hexdate"><small>SUN</small><b>22</b></div><div><h3>Chamber recital</h3><div class="where">Small event hall · 4pm</div><p>A hundred seats under the clerestory as the sun drops behind the south bar.</p></div></article>
     </div>
     <div class="market">
-      <img src="img/market.jpg" alt="Market stalls under the sloped canopy at dusk" loading="lazy">
+      <img src="market.jpg" alt="Market stalls under the sloped canopy at dusk" loading="lazy">
       <div>
         <div class="eyebrow">The covered market</div>
         <h3 style="font-size:34px;margin-top:8px;font-variation-settings:'wdth' 75;text-transform:uppercase;font-weight:800">Under the canopy, rain or shine</h3>
@@ -314,15 +349,28 @@ h2.split{display:block}
 <section id="spaces" class="spaces-sec">
   <div class="wrap">
     <div class="head">
-      <div><div class="eyebrow">Spaces</div><h2>Rooms for every kind of gathering</h2></div>
-      <p>From a 100-seat recital to a column-free hall for a whole neighborhood. Pick a space, then send a booking request below.</p>
+      <div><div class="eyebrow">Spaces</div><h2>Every room, in 3D</h2></div>
+      <p>Pick a floor, then a room. It lifts out of the building, furnished, with its plan alongside. Book the two event halls, or a wall in the gallery for your art, below.</p>
     </div>
-    <div class="spaces" id="spaceCards"></div>
+    <div class="spaces" id="spaceCards" hidden></div>
+    <div class="rx" id="rx">
+      <div class="rx-stage" id="rxstage">
+        <canvas id="rxgl" aria-label="3D model of The Hex: pick a floor, then a room"></canvas>
+        <svg id="rxsvg" aria-hidden="true"></svg>
+        <div class="rx-tabs" id="rxtabs"><button data-rlv="B">B</button><button data-rlv="L1" aria-pressed="true">L1</button><button data-rlv="L2">L2</button><button data-rlv="L3">L3</button></div>
+        <button class="btn ghost rx-back" id="rxback" hidden style="background:rgba(250,247,240,.92);color:#2B2B26">← Whole floor</button>
+        <div class="rx-tip" id="rxtip"></div>
+        <div class="rx-hint" id="rxhint">Hover a room · click to open it</div>
+        <div class="rx-load" id="rxload">Loading the model…</div>
+      </div>
+      <aside class="rx-card" id="rxcard" aria-live="polite"></aside>
+    </div>
+    
     <div class="booking" id="book">
       <div>
-        <div class="eyebrow">Book a room</div>
+        <div class="eyebrow">Book a space</div>
         <h2 style="margin-top:8px">Request a booking</h2>
-        <p style="margin-top:14px;color:var(--muted)">Tell us the space, the date and how many people. The events team confirms within two working days.</p>
+        <p style="margin-top:14px;color:var(--muted)">The two event halls are open for events, and artists can book a wall in the gallery. Tell us the space, the date and how many people. The events team confirms within two working days.</p>
         <p style="margin-top:14px;color:var(--muted);font-size:14px" id="bkNote">Concept site: requests stay in this browser and nothing is sent.</p>
         <ul class="reqs" id="reqList"></ul>
       </div>
@@ -331,7 +379,7 @@ h2.split{display:block}
         <label for="bk-date">Date<input id="bk-date" type="date" required></label>
         <label for="bk-time">Start time<input id="bk-time" type="time" value="18:00" required></label>
         <label for="bk-people">People<input id="bk-people" type="number" min="1" value="40" required></label>
-        <label for="bk-type">Event type<select id="bk-type"><option>Community event</option><option>Private event</option><option>Class or workshop</option><option>Meeting</option><option>Market stall</option></select></label>
+        <label for="bk-type">Event type<select id="bk-type"><option>Community event</option><option>Private event</option><option>Performance or lecture</option><option>Art display (gallery wall)</option></select></label>
         <label for="bk-name">Name<input id="bk-name" autocomplete="name" required></label>
         <label for="bk-email">Email<input id="bk-email" type="email" autocomplete="email" required></label>
         <label class="full" for="bk-notes">Tell us about it<textarea id="bk-notes" placeholder="Layout, catering, AV, accessibility needs"></textarea></label>
@@ -372,14 +420,14 @@ h2.split{display:block}
     <div class="chapter">
       <div class="chap-h"><h3>Concept</h3><p>Three moves, from the site to the roof.</p></div>
       <div class="dev">
-        <img src="dwg/dev1.jpg" alt="Diagram 1: two bars on two grids" loading="lazy">
-        <img src="dwg/dev2.jpg" alt="Diagram 2: stack the halls, carve the light" loading="lazy">
-        <img src="dwg/dev3.jpg" alt="Diagram 3: cover the market, harvest the sun" loading="lazy">
+        <img src="dev1.jpg" alt="Diagram 1: two bars on two grids" loading="lazy">
+        <img src="dev2.jpg" alt="Diagram 2: stack the halls, carve the light" loading="lazy">
+        <img src="dev3.jpg" alt="Diagram 3: cover the market, harvest the sun" loading="lazy">
       </div>
       <div class="diag">
-        <figure><img src="dwg/ctx.jpg" alt="Context diagram" loading="lazy"><figcaption>Context · Kerrytown block</figcaption></figure>
-        <figure><img src="dwg/veh.jpg" alt="Vehicular and service diagram" loading="lazy"><figcaption>Vehicles + service</figcaption></figure>
-        <figure><img src="dwg/ped.jpg" alt="Pedestrian and market diagram" loading="lazy"><figcaption>Pedestrians + market</figcaption></figure>
+        <figure><img src="ctx.jpg" alt="Context diagram" loading="lazy"><figcaption>Context · Kerrytown block</figcaption></figure>
+        <figure><img src="veh.jpg" alt="Vehicular and service diagram" loading="lazy"><figcaption>Vehicles + service</figcaption></figure>
+        <figure><img src="ped.jpg" alt="Pedestrian and market diagram" loading="lazy"><figcaption>Pedestrians + market</figcaption></figure>
       </div>
     </div>
 
@@ -424,24 +472,24 @@ h2.split{display:block}
 
     <div class="chapter">
       <div class="chap-h"><h3>Sections + elevations</h3><p>One long section through both halls and the market, three cross sections and four elevations.</p></div>
-      <figure class="wide" data-zoom><img src="dwg/sec_long.jpg" alt="Section perspective through both event halls and the covered market" loading="lazy"><figcaption>Section perspective · both halls + market, looking north</figcaption></figure>
+      <figure class="wide" data-zoom><img src="sec_long.jpg" alt="Section perspective through both event halls and the covered market" loading="lazy"><figcaption>Section perspective · both halls + market, looking north</figcaption></figure>
       <div class="dgrid three" style="margin-top:18px">
-        <figure data-zoom><img src="dwg/sec_A.jpg" alt="Section A" loading="lazy"><figcaption>Section A · both event halls</figcaption></figure>
-        <figure data-zoom><img src="dwg/sec_B.jpg" alt="Section B" loading="lazy"><figcaption>Section B · café + courtyard</figcaption></figure>
-        <figure data-zoom><img src="dwg/sec_C.jpg" alt="Section C" loading="lazy"><figcaption>Section C · open stair</figcaption></figure>
+        <figure data-zoom><img src="sec_A.jpg" alt="Section A" loading="lazy"><figcaption>Section A · both event halls</figcaption></figure>
+        <figure data-zoom><img src="sec_B.jpg" alt="Section B" loading="lazy"><figcaption>Section B · café + courtyard</figcaption></figure>
+        <figure data-zoom><img src="sec_C.jpg" alt="Section C" loading="lazy"><figcaption>Section C · open stair</figcaption></figure>
       </div>
       <div class="dgrid" style="margin-top:18px">
-        <figure data-zoom><img src="dwg/el_N.jpg" alt="North elevation" loading="lazy"><figcaption>North elevation</figcaption></figure>
-        <figure data-zoom><img src="dwg/el_S.jpg" alt="South elevation" loading="lazy"><figcaption>South elevation</figcaption></figure>
-        <figure data-zoom><img src="dwg/el_E.jpg" alt="East elevation" loading="lazy"><figcaption>East elevation</figcaption></figure>
-        <figure data-zoom><img src="dwg/el_W.jpg" alt="West elevation" loading="lazy"><figcaption>West elevation</figcaption></figure>
+        <figure data-zoom><img src="el_N.jpg" alt="North elevation" loading="lazy"><figcaption>North elevation</figcaption></figure>
+        <figure data-zoom><img src="el_S.jpg" alt="South elevation" loading="lazy"><figcaption>South elevation</figcaption></figure>
+        <figure data-zoom><img src="el_E.jpg" alt="East elevation" loading="lazy"><figcaption>East elevation</figcaption></figure>
+        <figure data-zoom><img src="el_W.jpg" alt="West elevation" loading="lazy"><figcaption>West elevation</figcaption></figure>
       </div>
     </div>
 
     <div class="chapter">
       <div class="chap-h"><h3>Structure + skin</h3><p>Precast double tees in three bay sizes, and a hexagonal skin hung on the slab edges.</p></div>
       <div class="split">
-        <figure class="wide" data-zoom><img src="dwg/explode.jpg" alt="Exploded axonometric of the building systems" loading="lazy"><figcaption>Exploded systems · floors coloured by bay</figcaption></figure>
+        <figure class="wide" data-zoom><img src="explode.jpg" alt="Exploded axonometric of the building systems" loading="lazy"><figcaption>Exploded systems · floors coloured by bay</figcaption></figure>
         <div>
           <div class="facts3">
             <div><b>58'</b><span>Large bay · clear double-tee span over both event halls</span></div>
@@ -459,9 +507,9 @@ h2.split{display:block}
         </div>
       </div>
       <div class="dgrid three" style="margin-top:18px">
-        <figure data-zoom><img src="dwg/enclosure.jpg" alt="Exploded hex enclosure bay" loading="lazy"><figcaption>One hex bay, exploded</figcaption></figure>
-        <figure data-zoom><img src="dwg/wall.jpg" alt="Wall section at 1/4 inch" loading="lazy"><figcaption>Wall section · north face · 1/4" = 1'-0"</figcaption></figure>
-        <figure data-zoom><img src="dwg/stack.jpg" alt="Program and circulation stack" loading="lazy"><figcaption>Program + circulation</figcaption></figure>
+        <figure data-zoom><img src="enclosure.jpg" alt="Exploded hex enclosure bay" loading="lazy"><figcaption>One hex bay, exploded</figcaption></figure>
+        <figure data-zoom><img src="wall.jpg" alt="Wall section at 1/4 inch" loading="lazy"><figcaption>Wall section · north face · 1/4" = 1'-0"</figcaption></figure>
+        <figure data-zoom><img src="stack.jpg" alt="Program and circulation stack" loading="lazy"><figcaption>Program + circulation</figcaption></figure>
       </div>
     </div>
 
@@ -473,9 +521,9 @@ h2.split{display:block}
         <div><b>928,186 kWh</b><span>per year · about 186% of the 500 MWh target</span></div>
       </div>
       <div class="dgrid three">
-        <figure data-zoom><img src="dwg/sunpath.jpg" alt="Sun path diagram" loading="lazy"><figcaption>Sun path · Ann Arbor 42.3°N</figcaption></figure>
-        <figure data-zoom><img src="dwg/facades.jpg" alt="Window-to-wall ratio by orientation" loading="lazy"><figcaption>Glass by orientation · 41% overall</figcaption></figure>
-        <figure data-zoom><img src="dwg/pv.jpg" alt="PV arrays and monthly output" loading="lazy"><figcaption>PV arrays + monthly output</figcaption></figure>
+        <figure data-zoom><img src="sunpath.jpg" alt="Sun path diagram" loading="lazy"><figcaption>Sun path · Ann Arbor 42.3°N</figcaption></figure>
+        <figure data-zoom><img src="facades.jpg" alt="Window-to-wall ratio by orientation" loading="lazy"><figcaption>Glass by orientation · 41% overall</figcaption></figure>
+        <figure data-zoom><img src="pv.jpg" alt="PV arrays and monthly output" loading="lazy"><figcaption>PV arrays + monthly output</figcaption></figure>
       </div>
     </div>
 
@@ -484,13 +532,13 @@ h2.split{display:block}
     <div class="chapter">
       <div class="chap-h"><h3>Through the day</h3><p>Dusk around the site, inside the halls, the admin suite and the learning floor.</p></div>
       <div class="renders">
-        <figure class="big" data-zoom><img src="img/birdseye.jpg" alt="Bird's-eye view at dusk" loading="lazy"><figcaption>Bird's-eye from the southeast</figcaption></figure>
-        <figure class="big" data-zoom><img src="img/plaza.jpg" alt="Entry plaza at dusk" loading="lazy"><figcaption>Entry plaza from the northeast</figcaption></figure>
-        <figure data-zoom><img src="img/lobby.jpg" alt="Lobby and gallery" loading="lazy"><figcaption>Arrival · lobby + gallery</figcaption></figure>
-        <figure data-zoom><img src="img/hall_large.jpg" alt="Large event hall" loading="lazy"><figcaption>Large event hall · L1</figcaption></figure>
-        <figure data-zoom><img src="img/hall_small.jpg" alt="Small event hall" loading="lazy"><figcaption>Small event hall · L3</figcaption></figure>
-        <figure class="big" data-zoom><img src="img/classroom.jpg" alt="Level 3 classroom corridor at dusk, looking east between the classrooms under the double tees" loading="lazy"><figcaption>Learning floor · L3 · the classroom corridor, looking east</figcaption></figure>
-        <figure class="big" data-zoom><img src="img/office.jpg" alt="Level 2 admin suite at dusk, looking east past the offices to the reception block" loading="lazy"><figcaption>Admin suite · L2 · offices and reception, looking east</figcaption></figure>
+        <figure class="big" data-zoom><img src="birdseye.jpg" alt="Bird's-eye view at dusk" loading="lazy"><figcaption>Bird's-eye from the southeast</figcaption></figure>
+        <figure class="big" data-zoom><img src="plaza.jpg" alt="Entry plaza at dusk" loading="lazy"><figcaption>Entry plaza from the northeast</figcaption></figure>
+        <figure data-zoom><img src="lobby.jpg" alt="Lobby and gallery" loading="lazy"><figcaption>Arrival · lobby + gallery</figcaption></figure>
+        <figure data-zoom><img src="hall_large.jpg" alt="Large event hall" loading="lazy"><figcaption>Large event hall · L1</figcaption></figure>
+        <figure data-zoom><img src="hall_small.jpg" alt="Small event hall" loading="lazy"><figcaption>Small event hall · L3</figcaption></figure>
+        <figure class="big" data-zoom><img src="classroom.jpg" alt="Level 3 classroom corridor at dusk, looking east between the classrooms under the double tees" loading="lazy"><figcaption>Learning floor · L3 · the classroom corridor, looking east</figcaption></figure>
+        <figure class="big" data-zoom><img src="office.jpg" alt="Level 2 admin suite at dusk, looking east past the offices to the reception block" loading="lazy"><figcaption>Admin suite · L2 · offices and reception, looking east</figcaption></figure>
       </div>
     </div>
   </div>
@@ -521,7 +569,7 @@ h2.split{display:block}
   <div class="wrap">
     <div><b>The Hex</b>Detroit Street, Kerrytown<br>Ann Arbor, Michigan</div>
     <div><b>Hours</b>Building daily 8am–10pm<br>Market Wed + Sat 7am–3pm</div>
-    <div><b>Visit</b><a href="#market">Market + events</a><br><a href="#book">Book a room</a><br><a href="#team">Join our team</a></div>
+    <div><b>Visit</b><a href="#market">Market + events</a><br><a href="#book">Book a space</a><br><a href="#team">Join our team</a></div>
     <div class="note">The Hex is a student design proposal by Donovan Yousif for ARC 3114 Integrated Design 3, Lawrence Technological University. It is not an operating venue; events are sample programming.</div>
   </div>
 </footer>
@@ -538,15 +586,12 @@ async function sendToSheet(payload){
 }
 // ---------------------------------------------------------------- data
 const SPACES=[
- {id:'large',name:'Large event hall',img:'img/hall_large.jpg',facts:['Level 1','6,793 sf','40\' clear'],text:'Column-free under 58-foot double tees, with an event elevator straight from the loading drive. Suppers, fairs, dances.',room:'Large Event Floor'},
- {id:'small',name:'Small event hall',img:'img/hall_small.jpg',facts:['Level 3','6,292 sf','100 seats'],text:'Recitals, lectures and receptions under the clerestory, stacked above the large hall.',room:'Small Event Floor'},
- {id:'gallery',name:'Gallery',img:'img/lobby.jpg',facts:['Level 1','3,586 sf','Off the lobby'],text:'The double-height arrival hall. Exhibitions, pop-ups and receptions next to the café.',room:'Gallery'},
- {id:'class',name:'Classrooms 1–4',img:'dwg/plan_L3.png',facts:['Level 3','436–448 sf','18 seats each'],text:'Four rooms on the learning floor around the courtyard. Workshops, courses and club meetings.',room:'Classroom'},
- {id:'conf',name:'Conference room',img:'dwg/plan_L2.png',facts:['Level 2','609 sf','20 seats'],text:'A long, quiet room at the east end of the admin suite for boards, committees and workshops.',room:'Conference'},
- {id:'stall',name:'Market stall',img:'img/market.jpg',facts:['Canopy','10\'×10\'','26 stalls'],text:'A covered stall for a market day. Power from the canopy solar panels.',room:null}];
+ {id:'large',name:'Large event hall',img:'hall_large.jpg',facts:['Level 1','6,793 sf','40\' clear'],text:'Column-free under 58-foot double tees, with an event elevator straight from the loading drive. Suppers, fairs, dances.',room:'Large Event Floor'},
+ {id:'small',name:'Small event hall',img:'hall_small.jpg',facts:['Level 3','6,292 sf','100 seats'],text:'Recitals, lectures and receptions under the clerestory, stacked above the large hall.',room:'Small Event Floor'},
+ {id:'gallery',name:'Gallery wall (show your art)',img:'lobby.jpg',facts:['Level 1','3,586 sf','Hanging walls + plinths'],text:'Book a wall or a plinth in the gallery to show your work, for a week or a month, next to the café.',room:'Gallery'},];
 const JOBS=[
  {t:'Market coordinator',m:'Full time · Market',d:'Run the Wednesday and Saturday markets: vendor schedules, stall layout, curbside loading.'},
- {t:'Events + rentals manager',m:'Full time · Events',d:'Book and run the halls, gallery and classrooms, from first inquiry to clean-up.'},
+ {t:'Events + rentals manager',m:'Full time · Events',d:'Book and run the two halls and the gallery shows, from first inquiry to clean-up.'},
  {t:'Education program lead',m:'Full time · Learning floor',d:'Plan courses, kids\' labs and lectures for the four classrooms.'},
  {t:'Building systems technician',m:'Full time · Facilities',d:'Keep the 1,169-panel solar array, the heat pumps and the hex skin in shape.'},
  {t:'Café lead',m:'Part time · Café',d:'Run the café and bar off the gallery, cooking from the market.'}];
@@ -594,7 +639,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#lb').hidden=true
 let META=null;
 const metaP=fetch('model.json').then(r=>r.json()).then(m=>{META=m;return m;});
 // ---------------------------------------------------------------- plans
-const BOOKABLE=[['Large Event','large'],['Small Event','small'],['Gallery','gallery'],['Classroom','class'],['Conference','conf']];
+const BOOKABLE=[['Large Event','large'],['Small Event','small'],['Gallery','gallery']];
 function cleanName(n){return n.replace(/\s*\(.*\)\s*/,'').replace("'s",'’s');}
 let curLv='L1',selRoom=null;
 function drawPlan(){const m=META,p=m.plans[curLv];const W=p.X1-p.X0,H=p.Y1-p.Y0,Hs=H+9.6;
@@ -606,7 +651,7 @@ function info(){const m=META;const rooms=m.rooms.map((r,i)=>({...r,i})).filter(r
  const total=rooms.reduce((a,b)=>a+b.area,0);const LVN={B:'Basement',L1:'Level 1',L2:'Level 2',L3:'Level 3'}[curLv];
  let h='';
  if(r){const bk=BOOKABLE.find(b=>r.name.includes(b[0]));
-  h+=`<div class="eyebrow">${LVN}</div><div class="big">${cleanName(r.name)}</div><dl><dt>Area</dt><dd class="mono">${r.area.toLocaleString()} sf</dd>${/\(/.test(r.name)?`<dt>Note</dt><dd>${r.name.match(/\((.*)\)/)[1]}</dd>`:''}</dl>${bk?`<a class="btn" href="#book" data-book="${bk[1]}" style="align-self:flex-start">Book this space</a>`:''}`;}
+  h+=`<div class="eyebrow">${LVN}</div><div class="big">${cleanName(r.name)}</div><dl><dt>Area</dt><dd class="mono">${r.area.toLocaleString()} sf</dd>${/\(/.test(r.name)?`<dt>Note</dt><dd>${r.name.match(/\((.*)\)/)[1]}</dd>`:''}</dl>${bk?`<a class="btn" href="#book" data-book="${bk[1]}" style="align-self:flex-start">${bk[1]==='gallery'?'Book a wall for your art':'Book this space'}</a>`:''}`;}
  else h+=`<div class="eyebrow">${LVN}</div><div class="big">${rooms.length} rooms</div><p class="muted" style="font-size:14px">${total.toLocaleString()} sf of programmed rooms. Click a room on the plan or in the list.</p>`;
  h+=`<ul class="rlist">${rooms.map(x=>`<li><button data-pick="${x.i}"><span>${cleanName(x.name)}</span><span class="mono">${x.area.toLocaleString()} sf</span></button></li>`).join('')}</ul>`;
  $('#rinfo').innerHTML=h;$$('#rinfo [data-pick]').forEach(b=>b.onclick=()=>{selRoom=+b.dataset.pick;drawPlan();});}
@@ -628,16 +673,16 @@ function sunpos(doy,hour){const LAT=42.2808,LON=-83.743,TZ=-5,g=2*Math.PI/365*(d
  const cz=Math.sin(la)*Math.sin(dec)+Math.cos(la)*Math.cos(dec)*Math.cos(ha),zen=Math.acos(Math.max(-1,Math.min(1,cz)));
  let az=Math.acos(Math.max(-1,Math.min(1,(Math.sin(la)*Math.cos(zen)-Math.sin(dec))/(Math.cos(la)*Math.sin(zen)+1e-9))))*180/Math.PI;
  az=ha>0?(az+180)%360:(540-az)%360;return{alt:90-zen*180/Math.PI,az};}
-const CLIP=`uniform float clipZ;uniform float secX;uniform float bld;uniform float jog;uniform float cutA;uniform float cutB;uniform float jogX;
-bool cutAway(vec3 w){if(bld<.5)return false;if(w.z>clipZ||w.x>secX)return true;if(jog>.5&&w.y<(w.x<jogX?cutA:cutB))return true;return false;}`;
+const CLIP=`uniform float clipZ;uniform float secX;uniform float bld;uniform float jog;uniform float cutA;uniform float cutB;uniform float jogX;uniform float bon;uniform vec3 bmin;uniform vec3 bmax;
+bool cutAway(vec3 w){if(bon>.5&&(any(lessThan(w,bmin))||any(greaterThan(w,bmax))))return true;if(bld<.5)return false;if(w.z>clipZ||w.x>secX)return true;if(jog>.5&&w.y<(w.x<jogX?cutA:cutB))return true;return false;}`;
 const VS=`#version 300 es
 in vec3 p;uniform mat4 VP;uniform float q;uniform vec3 off;out vec3 wp;out vec3 lp;void main(){lp=p*q;wp=lp+off;gl_Position=VP*vec4(wp,1.);}`;
 const FS=`#version 300 es
 precision highp float;in vec3 wp;in vec3 lp;uniform vec3 col;uniform vec3 eye;uniform vec3 sun;uniform vec3 sunc;uniform vec3 amb;uniform mat4 SVP;uniform sampler2D sm;
-uniform float alpha;uniform vec3 emis;uniform float pv;uniform vec3 fogc;uniform float fogk;uniform vec4 tint;out vec4 o;`+CLIP+`
+uniform float alpha;uniform vec3 pc;uniform vec3 emis;uniform float pv;uniform vec3 fogc;uniform float fogk;uniform vec4 tint;out vec4 o;`+CLIP+`
 void main(){if(cutAway(lp))discard;
  vec3 N=normalize(cross(dFdx(wp),dFdy(wp)));vec3 V=normalize(eye-wp);bool back=dot(N,V)<0.;if(back)N=-N;
- if(bld>.5&&back&&alpha>.99&&(secX<900.||clipZ<900.||jog>.5)){o=vec4(.17,.18,.15,1.);return;}
+ if(bld>.5&&back&&alpha>.99&&(secX<900.||clipZ<900.||jog>.5||bon>.5)){o=vec4(pc,1.);return;}
  vec4 s=SVP*vec4(wp+N*.4,1.);vec3 sc=s.xyz/s.w*.5+.5;float sh=1.;
  if(sc.x>0.&&sc.x<1.&&sc.y>0.&&sc.y<1.){vec2 ts=1./vec2(textureSize(sm,0));sh=0.;for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){float d=texture(sm,sc.xy+vec2(i,j)*ts*1.5).r;sh+=sc.z-.0015>d?0.:1.;}sh/=9.;}
  float nl=max(dot(N,sun),0.);vec3 c=col*(sunc*nl*sh+amb*(.75+.25*N.z));
@@ -652,7 +697,7 @@ in vec2 a;out vec2 uv;void main(){uv=a*.5+.5;gl_Position=vec4(a,.9999,1.);}`;
 const SKYF=`#version 300 es
 precision highp float;in vec2 uv;uniform vec3 top;uniform vec3 hor;out vec4 o;void main(){o=vec4(pow(mix(hor,top,smoothstep(.15,1.,uv.y)),vec3(1./2.2)),1.);}`;
 const COL={base:[.42,.45,.32],street:[.22,.23,.24],walk:[.62,.60,.55],plaza:[.72,.67,.58],context:[.70,.65,.58],concrete:[.80,.77,.71],slab:[.82,.79,.73],core:[.74,.71,.65],
- stair:[.78,.75,.69],partition:[.90,.88,.84],roof:[.70,.68,.64],precast:[.84,.80,.72],panel:[.66,.62,.54],frame:[.34,.36,.38],metal:[.30,.33,.30],canopy:[.86,.83,.77],pv:[.10,.13,.22],glass:[.62,.74,.80],tree:[.33,.42,.20],trunk:[.30,.24,.18]};
+ stair:[.78,.75,.69],wood:[.70,.54,.36],seat:[.36,.41,.27],dark:[.22,.22,.21],fixture:[.94,.93,.90],steel:[.66,.68,.69],green:[.36,.47,.24],partition:[.90,.88,.84],roof:[.70,.68,.64],precast:[.84,.80,.72],panel:[.66,.62,.54],frame:[.34,.36,.38],metal:[.30,.33,.30],canopy:[.86,.83,.77],pv:[.10,.13,.22],glass:[.62,.74,.80],tree:[.33,.42,.20],trunk:[.30,.24,.18]};
 const CTX=new Set(['base','street','walk','context','tree','trunk']);const GROUND=new Set(['base','street','walk','plaza']);
 const STUDIO_HIDE=new Set(['base','street','walk','context','tree','trunk']);
 // geometry: fetched + decoded once, uploaded into every engine
@@ -678,20 +723,20 @@ function makeHex(cv,opt){opt=opt||{};
  const SM=opt.sm||2048;const smTex=G.createTexture();G.bindTexture(G.TEXTURE_2D,smTex);G.texImage2D(G.TEXTURE_2D,0,G.DEPTH_COMPONENT32F,SM,SM,0,G.DEPTH_COMPONENT,G.FLOAT,null);
  [G.TEXTURE_MIN_FILTER,G.TEXTURE_MAG_FILTER].forEach(k=>G.texParameteri(G.TEXTURE_2D,k,G.NEAREST));[G.TEXTURE_WRAP_S,G.TEXTURE_WRAP_T].forEach(k=>G.texParameteri(G.TEXTURE_2D,k,G.CLAMP_TO_EDGE));
  const smFbo=G.createFramebuffer();G.bindFramebuffer(G.FRAMEBUFFER,smFbo);G.framebufferTexture2D(G.FRAMEBUFFER,G.DEPTH_ATTACHMENT,G.TEXTURE_2D,smTex,0);G.drawBuffers([G.NONE]);G.readBuffer(G.NONE);G.bindFramebuffer(G.FRAMEBUFFER,null);
- const st={az:-50,el:26,dist:560,tx:-5,ty:0,tz:22,fov:38,clipZ:1e4,secX:1e4,jog:0,cutA:-17,cutB:43,jogX:-2,ctx:true,studio:false,doy:172,hour:16,off:{},fade:{},tint:{}};
+ const st={az:-50,el:26,dist:560,tx:-5,ty:0,tz:22,fov:38,clipZ:1e4,secX:1e4,jog:0,amb:null,sunK:1,bon:0,bmin:[-1e4,-1e4,-1e4],bmax:[1e4,1e4,1e4],pc:[.17,.18,.15],shC:null,shR:330,cutA:-17,cutB:43,jogX:-2,ctx:true,studio:false,doy:172,hour:16,off:{},fade:{},tint:{}};
  let groups=[],dirty=false,dirtyShadow=true,VPlast=null,ready=false;const Z=[0,0,0];
  const offOf=g=>st.off[g.name]||st.off[g.sys]||Z;
  const fadeOf=g=>{let v=st.fade[g.name];if(v===undefined)v=st.fade[g.sys];return v===undefined?1:v;};
  const visible=g=>{if(!st.ctx&&CTX.has(g.base))return false;if(st.studio&&STUDIO_HIDE.has(g.base))return false;if(st.clipZ<900&&g.sys==='R')return false;return fadeOf(g)>.01;};
- const setClip=(p)=>{G.uniform1f(U(p,'clipZ'),st.clipZ);G.uniform1f(U(p,'secX'),st.secX);G.uniform1f(U(p,'jog'),st.jog);G.uniform1f(U(p,'cutA'),st.cutA);G.uniform1f(U(p,'cutB'),st.cutB);G.uniform1f(U(p,'jogX'),st.jogX);};
+ const setClip=(p)=>{G.uniform1f(U(p,'clipZ'),st.clipZ);G.uniform1f(U(p,'secX'),st.secX);G.uniform1f(U(p,'jog'),st.jog);G.uniform1f(U(p,'cutA'),st.cutA);G.uniform1f(U(p,'cutB'),st.cutB);G.uniform1f(U(p,'jogX'),st.jogX);G.uniform1f(U(p,'bon'),st.bon);G.uniform3fv(U(p,'bmin'),st.bmin);G.uniform3fv(U(p,'bmax'),st.bmax);if(p===P)G.uniform3fv(U(p,'pc'),st.pc);};
  function sunVec(){const s=sunpos(st.doy,st.hour);const a=s.alt*Math.PI/180,z=s.az*Math.PI/180;return{v:[Math.cos(a)*Math.sin(z),Math.cos(a)*Math.cos(z),Math.sin(a)],alt:s.alt};}
  function draw(){dirty=false;if(!ready)return;const W=Math.max(1,cv.clientWidth*devicePixelRatio|0),H=Math.max(1,cv.clientHeight*devicePixelRatio|0);if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;}
   const s=sunVec();const night=s.alt<-.5,dusk=Math.max(0,Math.min(1,(8-s.alt)/10));const sunUp=Math.max(0,Math.min(1,(s.alt+1)/6));
   let sunc=[1.6*sunUp,(1.45-.65*dusk)*sunUp,(1.25-.85*dusk)*sunUp],amb=night?[.06,.08,.14]:[.30-.12*dusk,.33-.12*dusk,.40-.08*dusk];
   let top=night?[.02,.03,.08]:[.30-.2*dusk,.46-.3*dusk,.70-.35*dusk],hor=night?[.08,.08,.12]:[.82+.1*dusk,.84-.25*dusk,.86-.4*dusk],fogc=[amb[0]*1.1+.04,amb[1]*1.1+.04,amb[2]*1.1+.04],fogk=700;
-  if(st.studio){amb=[.27,.27,.29];top=[.95,.93,.88];hor=[.90,.87,.81];fogc=[.93,.91,.86];fogk=900;sunc=[sunc[0]*.95,sunc[1]*.97,sunc[2]];}
-  const ctr=[0,0,20],sv=s.alt>0?s.v:[0,0,1],se=[ctr[0]+sv[0]*700,ctr[1]+sv[1]*700,ctr[2]+sv[2]*700];
-  const SVP=mul(ortho(-330,330,-330,330,1,1600),look(se,ctr,Math.abs(sv[2])>.99?[0,1,0]:[0,0,1]));
+  if(st.studio){amb=st.amb||[.27,.27,.29];top=[.95,.93,.88];hor=[.90,.87,.81];fogc=[.93,.91,.86];fogk=900;const sk=st.sunK||1;sunc=[sunc[0]*.95*sk,sunc[1]*.97*sk,sunc[2]*sk];}
+  const ctr=st.shC||[0,0,20],sR=st.shR||330,sv=s.alt>0?s.v:[0,0,1],se=[ctr[0]+sv[0]*700,ctr[1]+sv[1]*700,ctr[2]+sv[2]*700];
+  const SVP=mul(ortho(-sR,sR,-sR,sR,1,1600),look(se,ctr,Math.abs(sv[2])>.99?[0,1,0]:[0,0,1]));
   if(dirtyShadow){dirtyShadow=false;G.bindFramebuffer(G.FRAMEBUFFER,smFbo);G.viewport(0,0,SM,SM);G.clear(G.DEPTH_BUFFER_BIT);G.enable(G.DEPTH_TEST);G.useProgram(PS);
    G.uniformMatrix4fv(U(PS,'VP'),false,SVP);setClip(PS);
    groups.forEach(g=>{if(!visible(g)||g.base==='glass'||GROUND.has(g.base)||fadeOf(g)<.5)return;G.uniform1f(U(PS,'q'),g.q);G.uniform1f(U(PS,'bld'),g.bld);G.uniform3fv(U(PS,'off'),offOf(g));G.bindVertexArray(g.vao);G.drawArrays(G.TRIANGLES,0,g.count);});
@@ -757,6 +802,99 @@ $('#sunTime').oninput=e=>{st.hour=+e.target.value;$('#sunLbl').textContent=fmtH(
 $('#sunDate').onchange=e=>{st.doy=+e.target.value;req(true);};
 })();
 
+// ---------------------------------------------------------------- room explorer: every room, furnished, in 3D + its floor plan
+(function(){
+const root=$('#rx');if(!root)return;
+const cv=$('#rxgl'),svg=$('#rxsvg'),card=$('#rxcard'),tip=$('#rxtip'),stage=$('#rxstage');
+const R=HEX3D.makeHex(cv,{sm:2048,after:overlay});
+if(!R){$('#rxload').textContent='This browser cannot show the 3D model (WebGL2 is off).';return;}
+const st=R.st,{clamp,ease,lerp}=HEX3D,O=[760,-95,0];const rel=(x,y,z)=>[x-O[0],y-O[1],z];
+const LVN={B:'Basement',L1:'Level 1',L2:'Level 2',L3:'Level 3'},ORDER=['B','L1','L2','L3'];
+const INFO=[
+ [/Large Event/,'The big room. Column-free under 58-foot double tees, with the event elevator straight from the loading drive. Suppers, fairs, dances and the winter market.',['Up to 400 standing','220 at round tables','40 ft clear','Stage + buffet'],'large'],
+ [/Small Event/,'Recitals, lectures and receptions under the clerestory, stacked above the large hall.',['100 seats','Stage','Clerestory light'],'small'],
+ [/Gallery/,'The long arrival room under the north bar. Local artists book a wall or a plinth to show their work, next to the café.',['Hanging walls','Plinths','Book a wall'],'gallery'],
+ [/Lobby/,'Double-height arrival hall from Detroit Street, with the information desk and seating.',['Double height','Info desk','Open stair'],null],
+ [/Cafe \+/,'Café and bar cooking from the market. Seating spills north into the gallery.',['Bar seating','Market menu'],null],
+ [/Kitchen/,'The café kitchen: prep, cooking line and cold storage.',['Back of house'],null],
+ [/Admin Restroom/,'Private restroom for the admin suite.',['Accessible'],null],
+ [/Restroom/,'Public restrooms on every floor, each with a privacy screen at the door.',['Accessible stall','Privacy screen'],null],
+ [/Admin Reception/,'Front desk and support staff for the admin suite, between the two rows of offices.',['Front desk','4 workstations'],null],
+ [/Office/,'A private office for the people who run the Hex, with a window desk, shelving and two guest chairs.',['1 desk','2 guest chairs','Staff use'],null],
+ [/Conference/,'A long, quiet room at the east end of the admin suite for the Hex staff, board and partners.',['20 seats','Screen','Staff use'],null],
+ [/Classroom/,'A learning-floor classroom under the double-tee roof for classes taught by the Hex: courses, kids\' labs and lectures. See the program to sign up.',['18 seats','Board','Hex classes'],null],
+ [/Electrical/,'Switchgear and the inverters for the 1,169 solar panels on the roof and canopies.',['PV inverters','Switchgear'],null],
+ [/Mechanical/,'Heat pumps, air handling and hot water for the whole building.',['Heat pumps','Hot water'],null],
+ [/Storage/,'Storage for market tables, event chairs and staging.',['Shelving','Loading access'],null],
+ [/Workshop/,'Maintenance and maker workshop with benches and a tool wall.',['Workbenches','Tool wall'],null]];
+const info=r=>{const f=INFO.find(x=>x[0].test(r.name));return f?{text:f[1],facts:f[2],book:f[3]}:{text:'',facts:[],book:null};};
+const nm=r=>r.name.replace(/\s*\(.*\)\s*/,'').replace("'s",'’s');
+let ROOMS=[],lv='L1',cur=-1,tw=null,spin=true,vis=false,moved=0;
+const bbox=r=>{const xs=r.pts.map(q=>q[0]),ys=r.pts.map(q=>q[1]);return[Math.min(...xs),Math.max(...xs),Math.min(...ys),Math.max(...ys)];};
+const L=k=>META.levels[k];
+function look(){st.studio=true;st.ctx=false;st.secX=1e4;st.jog=0;st.tint={};st.fade={plaza:0,N:0,'pv@N':0};st.off={};
+ ['F','C','S','R','V','P','K','N'].forEach(k=>st.tint[k]=[.97,.96,.93,.5]);
+ R.groups.forEach(g=>{if(g.base==='glass')st.fade[g.name]=.28;});st.doy=172;st.hour=16.2;}
+function levelBox(k){const rs=ROOMS.filter(r=>r.lv===k);let a=[1e9,-1e9,1e9,-1e9];rs.forEach(r=>{const b=bbox(r);a=[Math.min(a[0],b[0]),Math.max(a[1],b[1]),Math.min(a[2],b[2]),Math.max(a[3],b[3])];});return a;}
+function levelView(k){const b=levelBox(k),c=rel((b[0]+b[1])/2,(b[2]+b[3])/2,L(k));const w=Math.max(b[1]-b[0],(b[3]-b[2])*1.4);
+ const portrait=cv.clientWidth<cv.clientHeight;
+ return{az:-74,el:54,dist:w*(portrait?2.3:1.25)+90,tx:c[0],ty:c[1],tz:c[2],clipZ:L(k)+4.5,bon:0,bmin:rel(b[0]-30,b[2]-30,L(k)-2),bmax:rel(b[1]+30,b[3]+30,L(k)+4.5),shC:[c[0],c[1],c[2]],shR:Math.max(b[1]-b[0],b[3]-b[2])*.75+40,pc:[.17,.18,.15],amb:[.27,.27,.29],sunK:1};}
+function roomView(r){const b=bbox(r),z=L(r.lv),big=r.area>2000,m=1.3;const cx=(b[0]+b[1])/2,cy=(b[2]+b[3])/2;const c=rel(cx,cy,z+3);const s=Math.max(b[1]-b[0],b[3]-b[2]);
+ const portrait=cv.clientWidth<cv.clientHeight;const south=cy<(cx>=757?-42.5:-100);   // look in from the corridor side, never through the outside wall
+ return{az:south?106:-74,el:big?46:54,dist:(s*1.5+30)*(portrait?1.25:1),tx:c[0],ty:c[1],tz:c[2],clipZ:1e4,bon:1,bmin:rel(b[0]-m,b[2]-m,z-1.6),bmax:rel(b[1]+m,b[3]+m,z+(big?14:9)),shC:c,shR:s*.8+14,pc:[.95,.93,.89],amb:[.46,.45,.44],sunK:.72};}
+function tween(to,ms,done){const from={};for(const k in to)from[k]=JSON.parse(JSON.stringify(st[k]===undefined?to[k]:st[k]));
+ if(to.az!==undefined){let d=((to.az-from.az)%360+540)%360-180;to=Object.assign({},to,{az:from.az+d});}
+ const t0=performance.now();tw&&cancelAnimationFrame(tw.id);tw={id:0};
+ const step=t=>{const k=ease(clamp((t-t0)/ms,0,1));for(const key in to){const a=from[key],b=to[key];st[key]=Array.isArray(b)?b.map((v,i)=>lerp(a[i],v,k)):(typeof b==='number'?lerp(a,b,k):b);}
+  R.req(true);if(k<1)tw.id=requestAnimationFrame(step);else{tw=null;done&&done();}};tw.id=requestAnimationFrame(step);}
+function floorTint(on){R.groups.forEach(g=>{if(g.base==='slab'){if(on)st.tint[g.name]=[.74,.58,.40,.6];else delete st.tint[g.name];}});}
+// ---- overlay: the rooms of the current floor projected into the canvas
+const polys=new Map();
+function overlay(){if(cur>=0||!ROOMS.length){svg.style.display='none';return;}svg.style.display='';
+ ROOMS.forEach((r,i)=>{let el=polys.get(i);if(r.lv!==lv){if(el)el.style.display='none';return;}
+  if(!el){el=document.createElementNS('http://www.w3.org/2000/svg','polygon');el.dataset.i=i;svg.appendChild(el);polys.set(i,el);
+   el.addEventListener('pointerenter',()=>{tip.innerHTML=`${nm(r)}<small>${r.area.toLocaleString()} sf</small>`;tip.style.opacity=1;});
+   el.addEventListener('pointerleave',()=>{tip.style.opacity=0;});
+   el.addEventListener('click',()=>{if(moved<6)openRoom(i);});}
+  el.style.display='';const z=L(r.lv)+.3;const P=r.pts.map(q=>R.project(rel(q[0],q[1],z)));if(P.some(p=>!p)){el.style.display='none';return;}
+  el.setAttribute('points',P.map(p=>p.x.toFixed(1)+','+p.y.toFixed(1)).join(' '));});}
+stage.addEventListener('pointermove',e=>{const b=stage.getBoundingClientRect();tip.style.left=(e.clientX-b.left)+'px';tip.style.top=(e.clientY-b.top)+'px';});
+// ---- floor plan inset with the room highlighted
+function plan(k,sel){const p=META.plans[k];const W=p.X1-p.X0,H=p.Y1-p.Y0,Hs=H+9.6;let vb=[p.X0,-p.Y1,W,Hs];
+ const rs=ROOMS.map((r,i)=>[r,i]).filter(([r])=>r.lv===k);
+ return`<div class="rx-plan"><svg viewBox="${vb.join(' ')}" role="img" aria-label="${LVN[k]} plan"><image href="${p.img}" x="${p.X0}" y="${-p.Y1}" width="${W}" height="${Hs}" preserveAspectRatio="none"/>${rs.map(([r,i])=>`<polygon data-pi="${i}" class="${i===sel?'sel':''}" points="${r.pts.map(q=>q[0]+','+(-q[1])).join(' ')}"><title>${nm(r)}</title></polygon>`).join('')}</svg><div class="cap">${LVN[k]} plan${sel>=0?' · '+nm(ROOMS[sel])+' highlighted':' · click a room'}</div></div>`;}
+function bindCard(){card.querySelectorAll('[data-pi]').forEach(el=>el.addEventListener('click',()=>openRoom(+el.dataset.pi)));
+ card.querySelectorAll('[data-ri]').forEach(el=>el.addEventListener('click',()=>openRoom(+el.dataset.ri)));
+ const bk=card.querySelector('[data-rxback]');if(bk)bk.addEventListener('click',()=>showLevel(lv));
+ card.classList.remove('in');void card.offsetWidth;card.classList.add('in');}
+function cardLevel(){const rs=ROOMS.map((r,i)=>[r,i]).filter(([r])=>r.lv===lv);const tot=rs.reduce((a,[r])=>a+r.area,0);
+ card.innerHTML=`<div class="eyebrow">${LVN[lv]}</div><h3>${rs.length} rooms</h3><p>${tot.toLocaleString()} sf of rooms on this floor. Hover a room in the model or the plan and click to open it, furnished, in 3D.</p>${plan(lv,-1)}<ul class="rx-list">${rs.map(([r,i])=>`<li><button data-ri="${i}">${nm(r)}</button></li>`).join('')}</ul>`;bindCard();}
+function cardRoom(i){const r=ROOMS[i],f=info(r);const n=ROOMS.length;
+ card.innerHTML=`<div class="eyebrow">${LVN[r.lv]} · ${r.area.toLocaleString()} sf</div><h3>${nm(r)}</h3><p>${f.text}</p><div class="rx-facts">${f.facts.map(x=>`<span>${x}</span>`).join('')}</div>${plan(r.lv,i)}
+ <div class="rx-nav">${f.book?`<a class="btn" href="#book" data-book="${f.book}">${f.book==='gallery'?'Book a wall for your art':'Book this space'}</a>`:''}<button class="btn ghost" data-ri="${(i-1+n)%n}" aria-label="Previous room">←</button><button class="btn ghost" data-ri="${(i+1)%n}" aria-label="Next room">→</button><button class="btn ghost" data-rxback>${LVN[r.lv]}</button></div>`;bindCard();}
+// ---- state changes
+function setTabs(){$$('#rxtabs [data-rlv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.rlv===lv));}
+function showLevel(k){const was=cur;lv=k;cur=-1;setTabs();$('#rxback').hidden=true;$('#rxtabs').hidden=false;$('#rxhint').hidden=false;floorTint(false);
+ const v=levelView(k);if(was>=0){st.clipZ=1e4;tween(Object.assign({},v,{clipZ:1e4}),900,()=>{st.clipZ=v.clipZ;st.bon=0;R.req(true);});}else tween(v,700);cardLevel();}
+function openRoom(i){const r=ROOMS[i];if(r.lv!==lv){lv=r.lv;setTabs();}const from=cur;cur=i;tip.style.opacity=0;
+ $('#rxback').hidden=false;$('#rxtabs').hidden=true;$('#rxhint').hidden=true;floorTint(true);spin=true;
+ if(from<0){const b=levelBox(r.lv);st.bon=1;st.bmin=rel(b[0]-30,b[2]-30,L(r.lv)-1.6);st.bmax=rel(b[1]+30,b[3]+30,L(r.lv)+4.5);st.clipZ=1e4;}
+ tween(roomView(r),1100);cardRoom(i);overlay();}
+$('#rxback').onclick=()=>showLevel(lv);
+$$('#rxtabs [data-rlv]').forEach(b=>b.onclick=()=>showLevel(b.dataset.rlv));
+// ---- drag to orbit (both modes); slow turntable while a room is open
+let drag=null;
+cv.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];moved=0;});
+addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];drag=[e.clientX,e.clientY];moved+=Math.abs(dx)+Math.abs(dy);
+ if(e.pointerType==='touch'&&Math.abs(dy)>Math.abs(dx))return;st.az-=dx*.35;st.el=clamp(st.el+dy*.25,8,85);spin=false;R.req();});
+addEventListener('pointerup',()=>{drag=null;setTimeout(()=>moved=0,0);});
+svg.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];moved=0;});
+new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis)loop();},{threshold:.1}).observe(stage);
+let last=0;function loop(t){if(!vis)return;if(t&&last&&cur>=0&&spin&&!drag&&!tw){st.az+=(t-last)*.004;R.req();}last=t||0;requestAnimationFrame(loop);}
+R.loaded.then(()=>{$('#rxload').hidden=true;ROOMS=META.rooms;look();Object.assign(st,levelView(lv),{az:-74});R.req(true);cardLevel();
+ addEventListener('resize',()=>{if(cur>=0)Object.assign(st,{dist:roomView(ROOMS[cur]).dist});else Object.assign(st,{dist:levelView(lv).dist});R.req();});})
+ .catch(e=>{$('#rxload').textContent='The model could not load.';console.error(e);});
+})();
 // ---------------------------------------------------------------- scroll story: the drawings, built in 3D
 (function(){
 const story=$('#story');if(!story)return;
@@ -791,7 +929,7 @@ function camAt(i,t){const a=CAM[i],b=CAM[Math.min(i+1,CAM.length-1)];const k=eas
 const {clamp,ease,lerp}=HEX3D;
 function update(){const r=story.getBoundingClientRect();const total=story.offsetHeight-innerHeight;const p=clamp(-r.top/Math.max(1,total),0,1);
  let i=CH.findIndex(c=>p>=c[0]&&p<c[1]);if(i<0)i=CH.length-1;const t=clamp((p-CH[i][0])/(CH[i][1]-CH[i][0]),0,1);
- Object.assign(st,camAt(i,t));st.off={};st.fade={};st.tint={};st.clipZ=1e4;st.secX=1e4;st.jog=0;st.studio=true;st.ctx=true;st.doy=172;st.hour=15.5;
+ Object.assign(st,camAt(i,t));st.off={};st.fade={U:i===3?1:0};st.tint={};st.clipZ=1e4;st.secX=1e4;st.jog=0;st.studio=true;st.ctx=true;st.doy=172;st.hour=15.5;
  const lab=[];let read='';
  if(i===0){const order=['F','C','S','V','P','R','K','N','pv@R','pv@N'];order.forEach((k,j)=>{const s0=j/order.length*.72;const u=ease(clamp((t-s0)/.2,0,1));st.off[k]=[0,0,(1-u)*240];st.fade[k]=clamp(u*1.4,0,1);});
   const j=Math.min(order.length-1,Math.floor(clamp(t/.72,0,.999)*order.length));const nm={F:'Foundations',C:'Columns',S:'Double-tee floors',V:'Cores + stairs',P:'Partitions',R:'Double-tee roof',K:'Hex skin','N':'Market canopies','pv@R':'Solar panels','pv@N':'Solar panels'}[order[j]];
